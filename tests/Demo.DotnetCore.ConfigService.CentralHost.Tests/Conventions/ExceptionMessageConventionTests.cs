@@ -2,8 +2,8 @@ using System.Text.RegularExpressions;
 
 namespace Demo.DotnetCore.ConfigService.CentralHost.Tests.Conventions;
 
-// Central Host logs complete exceptions, so its own exception messages must stay fixed text that cannot carry
-// configuration values. This source scan is a heuristic guard against composed messages, not a proof.
+// Central Host 會記錄完整的例外，所以它自己的例外訊息必須是固定文字，不能夾帶設定值。
+// 這個原始碼掃描是攔截組合訊息的啟發式防護，不能證明完全沒有。
 public sealed partial class ExceptionMessageConventionTests
 {
     [Fact]
@@ -53,11 +53,11 @@ public sealed partial class ExceptionMessageConventionTests
         throw new InvalidOperationException("The repository root was not found.");
     }
 
-    // From an exception construction to the end of its statement.
+    // 從建立例外的地方到該陳述式結尾。
     [GeneratedRegex(@"new\s+\w*Exception\s*\([^;]*;", RegexOptions.CultureInvariant)]
     private static partial Regex ExceptionConstruction();
 
-    // Interpolated strings, string.Format/Concat, or concatenation with a string literal.
+    // 插值字串、string.Format／Concat，或與字串常值串接。
     [GeneratedRegex(@"\$@?""|@\$""|string\.(Format|Concat)\s*\(|""\s*\+|\+\s*""", RegexOptions.CultureInvariant)]
     private static partial Regex ComposedText();
 }

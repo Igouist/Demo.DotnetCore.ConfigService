@@ -3,8 +3,8 @@ using System.Text.RegularExpressions;
 
 namespace Demo.DotnetCore.ConfigService.Client;
 
-// The only facts taken from a non-200 Problem Details body: the stable error code and the trace id that
-// locates the Central log entry. POC-039 forbids raw Central text, so each field must match a strict format.
+// 從非 200 的 Problem Details 本文只取兩項資訊：穩定的錯誤代碼，以及用來找到 Central 日誌的 trace id。
+// POC-039 禁止使用 Central 的原始文字，所以每個欄位都必須符合嚴格的格式。
 internal sealed record CentralProblemReference(string? Code, string? TraceId)
 {
     internal const string MediaType = "application/problem+json";
@@ -40,11 +40,11 @@ internal sealed record CentralProblemReference(string? Code, string? TraceId)
 
 internal static partial class CentralProblemFormats
 {
-    // Central codes are snake_case identifiers such as persistence_failure. \z, unlike $, rejects a trailing newline.
+    // Central 的代碼是 snake_case 識別碼，例如 persistence_failure。\z 與 $ 不同，會拒絕結尾的換行。
     [GeneratedRegex(@"^[a-z][a-z0-9_]{0,63}\z", RegexOptions.CultureInvariant)]
     internal static partial Regex Code();
 
-    // W3C traceparent (Activity.Id) or the ASP.NET Core TraceIdentifier fallback such as 0HN1ABC:00000001.
+    // W3C traceparent（Activity.Id），或 ASP.NET Core 的後備 TraceIdentifier，例如 0HN1ABC:00000001。
     [GeneratedRegex(
         @"^([0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}|[0-9A-Z]{1,32}:[0-9A-F]{8})\z",
         RegexOptions.CultureInvariant)]

@@ -65,7 +65,7 @@ public sealed class DistributionConfigurationsController : ControllerBase
             keys,
             cancellationToken);
 
-        // POC-062: the revision is one-way, so record the per-key versions behind it for later lookup in history.
+        // POC-062：revision 無法反推，所以記下它背後各設定鍵的版本，日後才能對照歷程查詢。
         _dependencies.Logger.LogInformation(
             "Central Host resolved configuration. TraceIdentifier: {TraceIdentifier}; Environment: {Environment}; Revision: {Revision}; KeyVersions: {KeyVersions}",
             CentralProblemDetailsWriter.GetTraceIdentifier(HttpContext),

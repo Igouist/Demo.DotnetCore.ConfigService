@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace Demo.DotnetCore.ConfigService.CentralHost;
 
-// POC-062: an opaque fingerprint of the requested keys' entry versions, computed per request and never stored.
+// POC-062：依請求設定鍵的項目版本算出的不透明指紋，每次請求當場計算，不會儲存。
 internal static class ResolveRevision
 {
     internal const string Prefix = "r1-";
@@ -15,9 +15,9 @@ internal static class ResolveRevision
         return Prefix + Convert.ToHexString(hash, 0, HashBytes).ToLowerInvariant();
     }
 
-    // The canonical input is a JSON array, e.g. ["UAT",["DEMO:LOCALFALLBACK",0],["DEMO:MESSAGE",3]];
-    // JSON escaping keeps keys that contain separators unambiguous. Upper-invariant folding matches the
-    // ordinal case-insensitive identity of POC-028, so the spelling a consumer requests does not matter.
+    // 正規化輸入是一個 JSON 陣列，例如 ["UAT",["DEMO:LOCALFALLBACK",0],["DEMO:MESSAGE",3]]；
+    // JSON 跳脫讓含有分隔字元的設定鍵也不會產生歧義。以不變文化轉成大寫，符合 POC-028
+    // 依序數不分大小寫的識別方式，所以使用端請求時用什麼大小寫拼法都不影響結果。
     internal static byte[] CanonicalUtf8(EnvironmentName environment, IReadOnlyList<ResolvedKeyVersion> keyVersions)
     {
         var canonicalKeys = keyVersions

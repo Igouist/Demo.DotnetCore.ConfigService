@@ -514,8 +514,8 @@ internal sealed class PocProcessEnvironment : IAsyncDisposable
         int launchNumber = ++centralLaunchCount;
         string centralOutputDirectory = Path.GetDirectoryName(fixture.CentralAssemblyPath)!;
         string databasePath = Path.Combine(scenarioDirectory.Path, "central-config.db");
-        // Generate inside this per-attempt factory so a retry cannot reuse stale
-        // address-ownership evidence from an earlier Central process.
+        // 在每次嘗試各自的工廠內產生，讓重試不會沿用先前 Central 程序
+        // 遺留的過期位址歸屬證據。
         string expectedInstanceId = Guid.NewGuid().ToString("N");
         string[] arguments =
         [
@@ -621,7 +621,7 @@ internal sealed class PocProcessEnvironment : IAsyncDisposable
         }
         catch (TimeoutException)
         {
-            // The startup budget is exhausted; output drain remains owned by retirement.
+            // 啟動時間預算已用完；輸出的排空仍由退場流程負責。
             await ThrowIfAddressInUseObservedAsync(addressInUseTask);
             throw;
         }
@@ -641,7 +641,7 @@ internal sealed class PocProcessEnvironment : IAsyncDisposable
     {
         while (true)
         {
-            // Compute the shared deadline outside the retry catch.
+            // 在重試的 catch 之外計算共用的期限。
             TimeSpan timeout = GetRequestTimeout(
                 GetRemaining(deadline, "Central readiness", process));
             try
@@ -783,7 +783,7 @@ internal sealed class PocProcessEnvironment : IAsyncDisposable
         TimeSpan finalRemaining = GetRemaining(deadline, "Central Management proof", process);
         if (process.HasExited)
         {
-            // Bound readiness's exit observation; retirement still owns the complete drain.
+            // 為就緒檢查觀察程序退出的等待設上限；完整的排空仍由退場流程負責。
             await process.WaitForExitAsync(finalRemaining, cancellationToken);
             await ThrowIfExitedAsync(process, "Central Management proof", cancellationToken);
         }
@@ -806,8 +806,8 @@ internal sealed class PocProcessEnvironment : IAsyncDisposable
         catch (Exception exception)
             when (exception is HttpRequestException or TimeoutException)
         {
-            // Only transport/request-timeout failures may consult markers; a completed
-            // contract failure must escape without being masked as address-in-use.
+            // 只有傳輸或請求逾時的失敗可以參考標記；已完成的契約失敗必須直接拋出，
+            // 不能被掩蓋成位址已被佔用。
             await ThrowIfAddressInUseObservedAsync(addressInUseTask);
             throw;
         }

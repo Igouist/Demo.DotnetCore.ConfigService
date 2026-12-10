@@ -5,7 +5,7 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace Demo.DotnetCore.ConfigService.CentralHost;
 
-// Marks only the operations behind the management policy, so Swagger UI sends X-Api-Key there and nowhere else.
+// 只標示受管理授權原則保護的操作，讓 Swagger UI 只在這些操作送出 X-Api-Key。
 internal sealed class ManagementApiKeyOperationFilter : IOperationFilter
 {
     public void Apply(OpenApiOperation operation, OperationFilterContext context)

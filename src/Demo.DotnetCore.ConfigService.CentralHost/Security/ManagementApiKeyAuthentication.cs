@@ -7,8 +7,8 @@ using Microsoft.Extensions.Options;
 
 namespace Demo.DotnetCore.ConfigService.CentralHost;
 
-// POC-064: one shared demo key protects the whole management surface. It is a stand-in, not real
-// authentication: a sign-in or AD integration replaces this handler while the policy stays the same.
+// POC-064：以一把共用的示範金鑰保護整個管理介面。這只是暫代，不是真正的身分驗證；
+// 日後改接登入或 AD 時替換這個處理常式即可，授權原則維持不變。
 internal static class ManagementApiKeyDefaults
 {
     public const string Scheme = "ManagementApiKey";
@@ -39,7 +39,7 @@ internal sealed class ManagementApiKeyHandler : AuthenticationHandler<Management
         var configuredKey = Options.ApiKey;
         if (string.IsNullOrEmpty(configuredKey))
         {
-            // An unset key keeps the management surface closed instead of silently turning protection off.
+            // 沒有設定金鑰時讓管理介面維持關閉，而不是默默關掉保護。
             return Task.FromResult(AuthenticateResult.Fail("The management API key is not configured."));
         }
 
@@ -66,7 +66,7 @@ internal sealed class ManagementApiKeyHandler : AuthenticationHandler<Management
                 "A valid management API key is required."),
             Context.RequestAborted);
 
-    // Hashing first gives both inputs the same length, so the comparison time does not reveal the key length.
+    // 先雜湊讓兩邊輸入等長，比較所花的時間就不會透露金鑰長度。
     private static bool FixedTimeEquals(string? presented, string configured) =>
         presented is not null
         && CryptographicOperations.FixedTimeEquals(

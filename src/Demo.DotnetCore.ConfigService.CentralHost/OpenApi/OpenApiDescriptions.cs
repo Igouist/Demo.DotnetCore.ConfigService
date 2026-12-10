@@ -1,6 +1,6 @@
 namespace Demo.DotnetCore.ConfigService.CentralHost;
 
-// Shared Swagger UI text; the HTTP contract itself is defined in docs/design/config-distribution-poc.md §4.
+// Swagger UI 共用的說明文字；HTTP 契約本身以 docs/design/config-distribution-poc.md 第 4 節為準。
 internal static class OpenApiDescriptions
 {
     public const string Json = "application/json";
