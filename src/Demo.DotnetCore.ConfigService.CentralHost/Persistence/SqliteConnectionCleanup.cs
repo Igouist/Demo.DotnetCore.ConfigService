@@ -47,7 +47,7 @@ internal sealed class SqliteConnectionCleanup
         }
         catch
         {
-            // Pool clearing is best effort and must not replace the disposal failure.
+            // 清空連線池只是盡力而為，不能取代原本的處置失敗。
         }
     }
 }

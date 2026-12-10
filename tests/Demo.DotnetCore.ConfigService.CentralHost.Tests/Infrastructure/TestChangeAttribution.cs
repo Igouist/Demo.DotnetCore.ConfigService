@@ -1,6 +1,6 @@
 namespace Demo.DotnetCore.ConfigService.CentralHost.Tests.Infrastructure;
 
-// Most tests are not about POC-063 attribution; these overloads supply a fixed one so they keep their focus.
+// 大部分測試與 POC-063 的變更資訊無關；這些多載提供固定值，讓測試專注在自己的主題。
 internal static class TestChangeAttribution
 {
     public const string ChangedBy = "test-author";

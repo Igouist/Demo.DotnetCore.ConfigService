@@ -17,7 +17,7 @@ internal sealed class CentralConfigSnapshotSource : IConfigurationSource
         }
     }
 
-    // Each provider gets its own copy so in-memory writes to one built provider never leak into the source.
+    // 每個 provider 拿到自己的副本，對其中一個已建置 provider 的記憶體內寫入，不會影響來源。
     public IConfigurationProvider Build(IConfigurationBuilder builder) =>
         new CentralConfigSnapshotProvider(
             new Dictionary<string, string?>(_values, StringComparer.OrdinalIgnoreCase));

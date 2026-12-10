@@ -1,7 +1,7 @@
 namespace Demo.DotnetCore.ConfigService.CentralHost;
 
-// POC-063: who changed an entry and why. ChangedBy is self-reported by the caller today; a future sign-in
-// can build this from the authenticated identity instead without changing the stored shape.
+// POC-063：記錄誰變更了項目、為什麼變更。目前 ChangedBy 由呼叫端自行填寫；
+// 日後接上登入機制時，可改由已驗證的身分產生，不需要改變儲存格式。
 internal sealed record ChangeAttribution
 {
     public const int MaxChangedByLength = 100;
@@ -32,7 +32,7 @@ internal sealed record ChangeAttribution
             ? new ChangeAttribution(Normalize(changedBy)!, Normalize(reason))
             : throw new ArgumentException("The change attribution must be validated before construction.");
 
-    // Restores a stored attribution; a missing ChangedBy is a corrupt row, not a validation error.
+    // 還原已儲存的變更資訊；缺少 ChangedBy 代表資料列損毀，不是驗證錯誤。
     public static ChangeAttribution? FromStored(string? changedBy, string? reason) =>
         string.IsNullOrEmpty(changedBy) ? null : new ChangeAttribution(changedBy, reason);
 

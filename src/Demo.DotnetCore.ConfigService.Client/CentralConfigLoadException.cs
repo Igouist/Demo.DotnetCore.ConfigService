@@ -41,10 +41,10 @@ public sealed class CentralConfigLoadException : Exception
 
     public IReadOnlyList<string> MissingRequiredKeys { get; }
 
-    // From the final Central Problem Details response; null when no validated value was returned.
+    // 取自最後一次 Central 回傳的 Problem Details；沒有通過驗證的值時為 null。
     public string? CentralErrorCode { get; }
 
-    // Correlates this failure with the Central Host log entry for the final attempt.
+    // 用來把這次失敗對應到 Central Host 記錄最後一次嘗試的日誌。
     public string? CentralTraceId { get; }
 
     private static string GetSafeMessage(CentralConfigFailureKind failureKind) => failureKind switch

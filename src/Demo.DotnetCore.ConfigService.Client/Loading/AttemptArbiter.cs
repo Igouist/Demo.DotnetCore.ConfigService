@@ -16,7 +16,7 @@ internal readonly record struct OwnedCancellationSnapshot(
     internal bool IsCancellationRequested =>
         CallerRequested || TotalTimeoutRequested || AttemptTimeoutRequested;
 
-    // POC-047 fixes Caller -> TotalTimeout -> AttemptTimeout priority to preserve the original Caller token and prevent concurrent signals from being misreported as Caller cancellation.
+    // POC-047 固定優先順序為 Caller -> TotalTimeout -> AttemptTimeout，以保留原始的呼叫端權杖，並避免同時發生的訊號被誤報成呼叫端取消。
     internal OwnedCancellationKind HighestPriority =>
         CallerRequested
             ? OwnedCancellationKind.Caller
@@ -316,7 +316,7 @@ internal sealed class AttemptArbiter : IDisposable
         }
         catch (Exception)
         {
-            // Downstream cancellation callbacks cannot change the latched package outcome.
+            // 下游的取消回呼無法改變套件已鎖定的結果。
         }
         finally
         {

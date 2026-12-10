@@ -29,7 +29,7 @@ internal sealed class SqliteReadinessHealthCheck
         }
         catch (Exception exception)
         {
-            // The readiness response never exposes the exception; it only reaches the health check log.
+            // 就緒狀態回應絕不暴露例外，例外只會寫進健康檢查的日誌。
             return HealthCheckResult.Unhealthy(exception: exception);
         }
     }

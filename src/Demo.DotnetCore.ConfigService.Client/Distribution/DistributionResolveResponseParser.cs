@@ -127,7 +127,7 @@ internal static class DistributionResolveResponseParser
             }
             else if (!unknown.Contains(property.Name, StringComparer.OrdinalIgnoreCase))
             {
-                // ADR-0003: Central may add top-level response members; skip them and report their names.
+                // ADR-0003：Central 可能新增最上層回應欄位；略過這些欄位並回報欄位名稱。
                 unknown.Add(property.Name);
             }
         }
@@ -135,7 +135,7 @@ internal static class DistributionResolveResponseParser
         return sawValues && sawMissingKeys;
     }
 
-    // POC-062: an older Central omits the revision; when present it is an opaque, log-safe string.
+    // POC-062：舊版 Central 不會回傳 revision；有回傳時，它是不透明且可安全寫入日誌的字串。
     private static bool TryReadRevision(JsonElement? element, out string? revision)
     {
         revision = null;

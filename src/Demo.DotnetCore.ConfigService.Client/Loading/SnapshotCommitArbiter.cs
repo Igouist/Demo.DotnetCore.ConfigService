@@ -77,7 +77,7 @@ internal sealed class SnapshotCommitArbiter : IDisposable
 
         if (decision.IsCommitted)
         {
-            // Configuration-source insertion is the irreversible commit point; once it wins, later cancellation cannot roll back the inserted source.
+            // 插入設定來源是無法撤回的提交點；一旦插入成功，之後的取消也無法移除已插入的來源。
             commit();
         }
 

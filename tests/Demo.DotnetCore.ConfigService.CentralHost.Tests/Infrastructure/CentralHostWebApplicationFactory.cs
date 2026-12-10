@@ -48,7 +48,7 @@ internal sealed class CentralHostWebApplicationFactory : WebApplicationFactory<P
         });
     }
 
-    // Every client carries the management key; tests about the key itself remove or replace the header.
+    // 每個 client 都會帶管理金鑰；測試金鑰本身的測試會自行移除或替換這個標頭。
     protected override void ConfigureClient(HttpClient client)
     {
         base.ConfigureClient(client);

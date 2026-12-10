@@ -70,7 +70,7 @@ internal sealed class SqliteConfigurationEntryStore : IConfigurationEntryStore
         ORDER BY v.Version DESC;
         """;
 
-    // The LEFT JOIN keeps an entry without versions visible so the read can reject that corrupt shape.
+    // 用 LEFT JOIN 讓沒有任何版本的項目也查得到，讀取時才能拒絕這種損毀的資料。
     private const string ListEntriesSql = """
         WITH LatestVersions AS (
             SELECT
@@ -476,7 +476,7 @@ internal sealed class SqliteConfigurationEntryStore : IConfigurationEntryStore
                 }
                 catch
                 {
-                    // Preserve the operation failure; rollback failure is secondary.
+                    // 保留原本操作的失敗；回復失敗是次要的。
                 }
 
                 throw;
@@ -489,7 +489,7 @@ internal sealed class SqliteConfigurationEntryStore : IConfigurationEntryStore
                 }
                 catch when (operationFailure is not null)
                 {
-                    // Preserve the operation failure after a failed rollback.
+                    // 回復失敗後，仍保留原本操作的失敗。
                 }
             }
         }, cancellationToken);
@@ -550,7 +550,7 @@ internal sealed class SqliteConfigurationEntryStore : IConfigurationEntryStore
             }
             catch
             {
-                // Preserve the operation failure; rollback failure is secondary.
+                // 保留原本操作的失敗；回復失敗是次要的。
             }
 
             throw;
@@ -563,7 +563,7 @@ internal sealed class SqliteConfigurationEntryStore : IConfigurationEntryStore
             }
             catch when (operationFailure is not null)
             {
-                // Preserve the operation failure after a failed rollback.
+                // 回復失敗後，仍保留原本操作的失敗。
             }
         }
     }
@@ -574,7 +574,7 @@ internal sealed class SqliteConfigurationEntryStore : IConfigurationEntryStore
     {
         try
         {
-            // Request cancellation must not return a connection with a temporary table to the pool; cleanup failure clears that pool.
+            // 請求取消時，不能把還留著暫存資料表的連線還回連線池；清理失敗時就清空該連線池。
             await connection.ExecuteAsync(
                 new CommandDefinition(
                     DropRequestedConfigurationKeysSql,

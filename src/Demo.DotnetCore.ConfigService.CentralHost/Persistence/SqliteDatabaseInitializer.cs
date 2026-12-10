@@ -88,7 +88,7 @@ internal sealed class SqliteDatabaseInitializer
         }
         catch (Exception exception)
         {
-            // Startup failures reach only the operator console, never HTTP, so the root cause is kept.
+            // 啟動失敗只會出現在維運人員的主控台，不會經由 HTTP 傳出，所以保留根本原因。
             throw new InvalidOperationException(InitializationFailedMessage, exception);
         }
     }
@@ -282,7 +282,7 @@ internal sealed class SqliteDatabaseInitializer
             return false;
         }
 
-        // Compare normalized CHECK semantics, not raw DDL: equivalent formatting is compatible, but partial schemas without required domain constraints are rejected.
+        // 比較正規化後的 CHECK 語意，而不是原始 DDL：只有格式不同仍視為相容，但缺少必要領域約束的不完整結構描述會被拒絕。
         var checks = ExtractCheckExpressions(tableSql);
         return checks.Contains("VERSION>=1")
             && checks.Contains("OPERATIONIN('Set','Remove')")

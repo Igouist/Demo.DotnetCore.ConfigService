@@ -98,7 +98,7 @@ public sealed class PocProcessEnvironmentTests
         {
             Assert.True(context.Continuations.TryTake(out var continuation, TimeSpan.FromSeconds(3)),
                 "The expected proof continuation was not queued.");
-            // Hold only the proof method's continuation after its guarded Management result.
+            // 只攔住證明方法在受保護的 Management 結果之後的那個接續。
             object? continuationTarget = (continuation.State as Delegate)?.Target;
             if (continuationTarget?.GetType().FullName?.Contains(
                 "PocProcessEnvironment+<WaitForCentralProbeAndManagementProofAsync>d__",
@@ -108,8 +108,8 @@ public sealed class PocProcessEnvironmentTests
                 held = true;
                 if (pendingMarker)
                 {
-                    // The outer method's deadline is intentionally not a configurable API.
-                    // Expire its inner proof's captured budget only after Management succeeded.
+                    // 外層方法的期限刻意不開放成可設定的 API。
+                    // 只在 Management 成功之後，才讓內層證明擷取的時間預算到期。
                     SetStateMachineField(continuationTarget, "deadline", DateTimeOffset.UtcNow.AddMilliseconds(-1));
                 }
                 else if (cancelCaller)
@@ -134,8 +134,8 @@ public sealed class PocProcessEnvironmentTests
             {
                 Assert.False(delayedMarker.Task.IsCompleted);
                 completedBeforeMarker = proof.IsCompleted;
-                // Always release the controlled classification after observing the outcome.
-                // This keeps the RED path bounded too and lets normal cancellation finish.
+                // 觀察到結果後一律釋放受控的分類。
+                // 這樣測試失敗（紅燈）時也有時間上限，一般的取消也能正常結束。
                 delayedMarker.SetResult(false);
             }
         }
@@ -285,8 +285,8 @@ public sealed class PocProcessEnvironmentTests
         Task<int> proofRequest = ProofRequestGuard.RunAsync(
             async cancellationToken =>
             {
-                // Observe cancellation where the operation sees it. A disposable token registration can be removed
-                // by this continuation before Cancel reaches it, because token callbacks run in LIFO order.
+                // 在操作本身看到取消的地方觀察取消。可處置的權杖註冊可能在 Cancel 執行到它之前，
+                // 就被這個接續移除，因為權杖回呼是以後進先出的順序執行。
                 try
                 {
                     await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);

@@ -96,7 +96,7 @@ public sealed class CentralConfigRegistrationTests
 
         await registration.RegisterAsync(host.Builder, null, CancellationToken.None);
 
-        // WebHost.UseUrls and UseSetting write through the indexer, which calls Set on every provider.
+        // WebHost.UseUrls 與 UseSetting 透過索引子寫入，索引子會呼叫每個 provider 的 Set。
         host.Builder.Configuration["urls"] = "http://127.0.0.1:5299";
 
         Assert.Equal("http://127.0.0.1:5299", host.Builder.Configuration["urls"]);

@@ -51,8 +51,8 @@ internal sealed class HttpClientDistributionTransport : IDistributionTransport
             await TryReadProblemAsync(response, cancellationToken));
     }
 
-    // Non-200 bodies are read only as Central Problem Details, and only their validated code and trace id
-    // leave this adapter; a failed read keeps the HTTP status as the whole result.
+    // 非 200 的回應本文只當成 Central 的 Problem Details 讀取，且只有通過驗證的 code 與 trace id
+    // 會離開這個配接器；讀取失敗時，結果就只有 HTTP 狀態。
     private static async Task<CentralProblemReference?> TryReadProblemAsync(
         HttpResponseMessage response,
         CancellationToken cancellationToken)

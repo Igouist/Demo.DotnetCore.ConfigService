@@ -75,7 +75,7 @@ internal sealed class StartupLogEmitter(ILogger? logger)
         }
         catch (Exception)
         {
-            // POC-046: optional diagnostics never change the primary loading result.
+            // POC-046：選用的診斷輸出絕不改變主要的載入結果。
         }
     }
 }
