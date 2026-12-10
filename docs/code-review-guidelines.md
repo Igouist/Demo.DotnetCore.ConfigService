@@ -58,10 +58,10 @@
 
 ### D. 程式結構與風格（`.editorconfig` 以外）
 
-以下是目前程式碼一致遵守、但沒有工具強制的慣例。新程式碼沿用；若要改變，先改這裡再改程式。
+以下是沒有工具強制的程式慣例。新程式碼依此撰寫；若要改變，先改這裡再改程式。
 
-- **D1** 類別預設為 `sealed`（`static` 類別與 `Program` 除外）。
-- **D2** 程式碼註解用英文，說明「為什麼」而不是「做什麼」；註解所依據的決策，引用編號（例如 `// POC-064: ...`）或設計規格章節。
+- **D1** 類別不強制加 `sealed`。現有程式碼的類別大多是 `sealed`，新程式碼可加可不加，審查時不因此留言。
+- **D2** 程式碼註解用中文，說明「為什麼」而不是「做什麼」；註解所依據的決策，引用編號（例如 `// POC-064：...`）或設計規格章節。
 - **D3** 測試方法名稱用底線分隔的英文句子，直接描述預期行為，例如 `Unknown_response_members_are_accepted_with_one_warning_after_a_retry`。
 - **D4** 取得目前時間一律透過 `TimeProvider`，不直接呼叫 `DateTime.UtcNow`／`DateTimeOffset.UtcNow`。
 - **D5** 相依套件的版本只寫在 [`Directory.Packages.props`](../Directory.Packages.props)（Central Package Management），專案檔不寫版本。新增套件時說明為什麼需要。
